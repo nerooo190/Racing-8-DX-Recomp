@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "aspect_ui.h"
 
+#include <cstdlib>
 #include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>

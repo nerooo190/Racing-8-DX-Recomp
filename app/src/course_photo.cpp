@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "course_photo.h"
 
+#include <utility>
 #include <QHash>
 #include <QStringList>
 

@@ -2,6 +2,7 @@
 #include "mii_render.h"
 #include "mii_suit.h"
 
+#include <array>
 #include <algorithm>
 #include <cmath>
 #include <cstring>

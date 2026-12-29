@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "bfres_model.h"
 
+#include <array>
 #include <algorithm>
 #include <cmath>
 #include <cstring>

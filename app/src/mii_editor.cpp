@@ -2,6 +2,7 @@
 #include "mii_editor.h"
 #include "setup_paths.h"
 
+#include <algorithm>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDir>

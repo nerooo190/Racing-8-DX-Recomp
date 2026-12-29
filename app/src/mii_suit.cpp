@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mii_suit.h"
 
+#include <array>
 #include <algorithm>
 #include <cmath>
 #include <cstring>

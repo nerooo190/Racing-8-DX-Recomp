@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ctgp_ceremony.h"
 
+#include <cstdlib>
 #include <QDebug>
 #include <QDir>
 #include <QFile>

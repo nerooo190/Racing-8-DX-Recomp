@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "launcher_chrome.h"
 
+#include <algorithm>
 #include <cmath>
 
 #include <QCheckBox>

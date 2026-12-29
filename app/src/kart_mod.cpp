@@ -7,6 +7,7 @@
 #include "mod_source.h"
 #include "zip_archive.h"
 
+#include <utility>
 #include <QDir>
 #include <QCryptographicHash>
 #include <QDirIterator>
