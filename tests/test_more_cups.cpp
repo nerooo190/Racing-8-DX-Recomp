@@ -2,6 +2,7 @@
 #include <QDir>
 #include <QFile>
 #include <QJsonObject>
+#include <QSet>
 #include <QtTest>
 
 #include "more_cups.h"
@@ -247,11 +248,46 @@ private slots:
             if (p.slug == "MT_03") QVERIFY(p.gp == 2 && p.slot == 1);
         }
     }
+    void manyCups() {
+        // 60 full Grand Prix cups (240 extra tracks), placed automatically
+        QList<TrackMod::Imported> tracks;
+        for (int i = 0; i < 240; ++i) tracks.append({QString("MT_%1").arg(i, 3, 10, QLatin1Char('0')), QString("Track %1").arg(i), "Ggc_SherbetLand"});
+        const auto placed = MoreCups::Place({}, tracks);
+        QCOMPARE(placed.size(), 240);
+        QCOMPARE(MoreCups::PlayableCups(placed).size(), 60);
+        const QString tables = MoreCups::BuildExtraTables({}, tracks, kTables);
+        QCOMPARE(tables.count("cup+"), 60);
+        QCOMPARE(tables.count("course+"), 240);
+        QVERIFY(tables.contains("cup+ label=700159 icon=MC60 courses=239,240,241,242")); // course ids follow kTables' three
+        // every name and title label is unique, the titles are name + 100 (the game's rule), and the first 100 keep the old numbers
+        const auto names = MoreCups::TrackNames({}, tracks);
+        QCOMPARE(names.size(), 480);
+        QSet<int> seen;
+        for (int i = 0; i < 4 * MoreCups::kCustomCups; ++i) {
+            const int name = MoreCups::TrackLabelAt(i);
+            if (i < 100) QCOMPARE(name, 700500 + i);
+            QVERIFY(!seen.contains(name) && !seen.contains(name + 100));
+            seen << name << name + 100;
+            QVERIFY(!MoreCups::IsTrackTitleLabel(name));
+            QVERIFY(MoreCups::IsTrackTitleLabel(name + 100));
+        }
+        QVERIFY(!MoreCups::IsTrackTitleLabel(MoreCups::kArenaLabel + 100)); // arena titles are not track titles
+        QCOMPARE(names.value(MoreCups::TrackLabelAt(150)), QString("Track 150"));
+        QCOMPARE(names.value(MoreCups::TrackLabelAt(150) + 100), QString("Track 150"));
+        // the limits the engine and the icon names set
+        QVERIFY(MoreCups::kNameLabel + MoreCups::kCustomCups - 1 < MoreCups::kArenaLabel);
+        QVERIFY(40 + MoreCups::kCustomCups - 1 < 256);
+        QCOMPARE(MoreCups::IconName(MoreCups::kCustomCups), QString("MC99"));
+        // one more track than places: it is left out
+        for (int i = 240; i < 4 * MoreCups::kCustomCups + 1; ++i) tracks.append({QString("MT_%1").arg(i, 3, 10, QLatin1Char('0')), "x", "Ggc_SherbetLand"});
+        QCOMPARE(MoreCups::Place({}, tracks).size(), 4 * MoreCups::kCustomCups);
+        QCOMPARE(MoreCups::PlayableCups(MoreCups::Place({}, tracks)).size(), MoreCups::kCustomCups);
+    }
     void names() {
         QJsonObject cups;
         cups.insert("gp02", QJsonObject{{"name", "Retro Cup"}});
         const auto n = MoreCups::CupNames(QJsonObject{{"cups", cups}});
-        QCOMPARE(n.size(), 8);
+        QCOMPARE(n.size(), MoreCups::kCustomCups);
         QCOMPARE(n.value(MoreCups::kNameLabel), QString("Custom Cup 1"));
         QCOMPARE(n.value(MoreCups::kNameLabel + 1), QString("Retro Cup"));
         QCOMPARE(MoreCups::IconName(3), QString("MC03"));

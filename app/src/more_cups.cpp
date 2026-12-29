@@ -96,8 +96,19 @@ QList<int> PlayableCups(const QList<Placed>& placed) {
     return out;
 }
 
+int TrackLabelAt(int index) {
+    return kTrackLabel + (index / 100) * 200 + index % 100;
+}
+
+bool IsTrackTitleLabel(int label) {
+    const int offset = label - kTrackLabel;
+    if (offset < 0) return false;
+    const int rest = offset % 200;
+    return rest >= 100 && (offset / 200) * 100 + (rest - 100) < 4 * kCustomCups;
+}
+
 static int TrackLabel(const Placed& p) {
-    return kTrackLabel + (p.gp - 1) * 4 + p.slot - 1;
+    return TrackLabelAt((p.gp - 1) * 4 + p.slot - 1);
 }
 
 struct TrackTitle {
@@ -275,8 +286,7 @@ bool WriteNamesMod(const QString& ctgp_mod_dir, const QString& out_dir, const QM
         for (auto it = names.constBegin(); it != names.constEnd(); ++it) {
             const QString label = QString::number(it.key());
             if (msbt.labels.contains(label)) continue;
-            const int title = it.key() - (kTrackLabel + 100);
-            const bool card = title >= 0 && title < 4 * kCustomCups;
+            const bool card = IsTrackTitleLabel(it.key());
             msbt.add_label(label, card ? ScaledTitle(it.value()) : it.value());
         }
         sarc.files[QStringLiteral("CTGPText.msbt")] = msbt.write();

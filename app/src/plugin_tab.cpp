@@ -526,7 +526,7 @@ void PluginTab::updateAutoTexts() {
         gp_box->setItemText(0, extra && gp > 0 ? tr("Auto (GP %1)").arg(gp) : tr("Auto"));
         slot_box->setItemText(0, extra && slot > 0 ? tr("Auto (track %1)").arg(slot) : tr("Auto"));
         const QString tip = !extra ? QString()
-                            : gp <= 0 ? tr("No free place: all 8 Grand Prix cups are full.")
+                            : gp <= 0 ? tr("No free place: all %1 Grand Prix cups are full.").arg(MoreCups::kCustomCups)
                             : playable.contains(gp) ? tr("Raced in Custom GP %1, track %2.").arg(gp).arg(slot)
                                                     : tr("Custom GP %1 needs 4 tracks before it can be raced.").arg(gp);
         gp_box->setToolTip(tip);

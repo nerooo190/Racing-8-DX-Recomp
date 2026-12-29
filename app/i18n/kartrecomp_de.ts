@@ -3379,8 +3379,8 @@ Dieser Absturz kommt von Schlüsseln, die älter als die Firmware sind: Nutze pr
         <translation>Automatisch (Strecke %1)</translation>
     </message>
     <message>
-        <source>No free place: all 8 Grand Prix cups are full.</source>
-        <translation>Kein freier Platz: Alle 8 Grand-Prix-Cups sind voll.</translation>
+        <source>No free place: all %1 Grand Prix cups are full.</source>
+        <translation>Kein freier Platz: Alle %1 Grand-Prix-Cups sind voll.</translation>
     </message>
     <message>
         <source>Raced in Custom GP %1, track %2.</source>

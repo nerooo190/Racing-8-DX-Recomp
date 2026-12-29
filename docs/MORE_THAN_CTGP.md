@@ -9,7 +9,7 @@ CTGP DX adds 16 cups of custom tracks, but track mods you add yourself have nowh
 
 * adds your track mods as **extra tracks** (default; the original course stays) or, if you choose, as the replacement of the course they were made
   for. It never lets you move or edit the game's or CTGP's own tracks,
-* puts the extra tracks into up to 8 **Custom Grand Prix** cups of 4 tracks each, shown as additional cups on CTGP's cup lines with their own name
+* puts the extra tracks into up to 99 **Custom Grand Prix** cups (`MoreCups::kCustomCups`; 8 before 0.5.0) of 4 tracks each, shown as additional cups on CTGP's cup lines with their own name
   (default "Custom Cup n"), colour (default blue, so they differ from CTGP's purple and the game's gold) and emblem (default a "+"),
 * later: a **sliding** cup menu, the trophy colour and emblem at the end of a Grand Prix, the stars and trophies on the cc picker.
 

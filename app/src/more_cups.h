@@ -9,10 +9,12 @@
 #include "track_mod.h"
 
 /// "More than CTGP" plugin -> engine (docs/MORE_THAN_CTGP.md). Only the user's own track mods are placed; the game's and CTGP's tracks and
-/// cups are never changed. Extra tracks fill the custom Grand Prix 1..8 (cups after CTGP's): a track mod's "cup" ("Custom GP <n>", empty =
+/// cups are never changed. Extra tracks fill the custom Grand Prix 1..kCustomCups (cups after CTGP's): a track mod's "cup" ("Custom GP <n>", empty =
 /// auto) and "slot" (1..4, 0 = auto) pick its place; auto fills the first free place. A Grand Prix with four tracks becomes a cup.
 namespace MoreCups {
-constexpr int kCustomCups = 8;
+/// Up to 99 custom GPs: icon names are "MC01".."MC99" (four characters), name labels 700100..700198 stay below the arenas' 700300, and the
+/// cup ids (40..138) stay below 256 (the engine's RemapCup looks at the low byte of a cup id).
+constexpr int kCustomCups = 99;
 constexpr int kNameLabel = 700100; ///< text label of custom GP n's name = kNameLabel + n - 1 (CTGPText.msbt; CTGP's own end at 700015)
 /// Extra arenas (battle arena mods set to "extra"): arena k (0-based, in import order) is named by label kArenaLabel + k, and the arena
 /// screen shows its title form, label + 100 (the game's rule for course buttons). They are on the arena screen's pages after the game's
@@ -22,6 +24,12 @@ constexpr int kMaxArenas = 100;
 
 constexpr int kTrackLabel = 700500;
 constexpr int kTrackNameLimit = 24;
+/// Name label of extra track `index` ((gp - 1) * 4 + slot - 1). The game shows a course button's title as its name label + 100, so the
+/// labels come in blocks of 100 names followed by their 100 titles: 700500..700599 / 700600..700699 for tracks 0..99 (the numbers of
+/// the 8-cup launcher), 700700.. / 700800.. for tracks 100..199, and so on.
+int TrackLabelAt(int index);
+/// True for the title label (name label + 100) of one of the up to 4 * kCustomCups extra tracks.
+bool IsTrackTitleLabel(int label);
 QMap<int, QString> TrackNames(const QJsonObject& settings, const QList<TrackMod::Imported>& imported);
 /// Resolve supplied art before cached grid frames. Returns slots needing a first capture.
 QStringList PrepareTrackPreviews(const QJsonObject& settings, QList<TrackMod::Imported>& imported,

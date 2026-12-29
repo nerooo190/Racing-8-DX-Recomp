@@ -3379,8 +3379,8 @@ Ce plantage vient de clés plus anciennes que le firmware : utilisez un prod.key
         <translation>Auto (circuit %1)</translation>
     </message>
     <message>
-        <source>No free place: all 8 Grand Prix cups are full.</source>
-        <translation>Plus de place libre : les 8 coupes Grand Prix sont pleines.</translation>
+        <source>No free place: all %1 Grand Prix cups are full.</source>
+        <translation>Plus de place libre : les %1 coupes Grand Prix sont pleines.</translation>
     </message>
     <message>
         <source>Raced in Custom GP %1, track %2.</source>

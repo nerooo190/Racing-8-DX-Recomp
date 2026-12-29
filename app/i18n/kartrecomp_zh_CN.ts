@@ -3379,8 +3379,8 @@ This crash comes from keys older than the firmware: use prod.keys from the same 
         <translation>自动（第 %1 条赛道）</translation>
     </message>
     <message>
-        <source>No free place: all 8 Grand Prix cups are full.</source>
-        <translation>没有空位：8 个大奖赛杯赛均已满。</translation>
+        <source>No free place: all %1 Grand Prix cups are full.</source>
+        <translation>没有空位：%1 个大奖赛杯赛均已满。</translation>
     </message>
     <message>
         <source>Raced in Custom GP %1, track %2.</source>

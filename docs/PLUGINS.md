@@ -75,7 +75,7 @@ a picture is saved as a PNG at `<config folder>/plugins/<id>/<key>.png` and the 
 `<config folder>/plugins/<id>/<table>_<row>_<column>.png`, 256 px).
 
 `{ "type": "track_mods", "key": "..." }` is a launcher-made widget for track mods (zips that change one of the game's courses): a list with
-**Add track mod (zip)…** / **Remove selected** and, per mod, *On*, *Use as* (Extra track / Replace the original), *Grand Prix* (Auto, Custom GP 1-8)
+**Add track mod (zip)…** / **Remove selected** and, per mod, *On*, *Use as* (Extra track / Replace the original), *Grand Prix* (Auto, Custom GP 1-99)
 and *Place* (Auto, Track 1-4). Choices are saved under `track_mods` → `MT_<nn>` → `on`, `mode` (`extra` or `replace`), `cup` (the GP's text, empty
 = Auto), `slot` (1-4, 0 = Auto). Only the More than CTGP plugin uses it so far
 (`docs/MORE_THAN_CTGP.md`).

@@ -3379,8 +3379,8 @@ This crash comes from keys older than the firmware: use prod.keys from the same 
         <translation>자동(코스 %1)</translation>
     </message>
     <message>
-        <source>No free place: all 8 Grand Prix cups are full.</source>
-        <translation>빈자리가 없습니다. 그랑프리 컵 8개가 모두 찼습니다.</translation>
+        <source>No free place: all %1 Grand Prix cups are full.</source>
+        <translation>빈자리가 없습니다. 그랑프리 컵 %1개가 모두 찼습니다.</translation>
     </message>
     <message>
         <source>Raced in Custom GP %1, track %2.</source>

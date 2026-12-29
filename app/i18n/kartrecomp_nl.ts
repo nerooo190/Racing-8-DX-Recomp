@@ -3379,8 +3379,8 @@ Deze crash komt door sleutels die ouder zijn dan de firmware: gebruik prod.keys 
         <translation>Auto (circuit %1)</translation>
     </message>
     <message>
-        <source>No free place: all 8 Grand Prix cups are full.</source>
-        <translation>Geen vrije plaats: alle 8 Grand Prix-cups zijn vol.</translation>
+        <source>No free place: all %1 Grand Prix cups are full.</source>
+        <translation>Geen vrije plaats: alle %1 Grand Prix-cups zijn vol.</translation>
     </message>
     <message>
         <source>Raced in Custom GP %1, track %2.</source>

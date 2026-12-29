@@ -278,7 +278,7 @@ private slots:
         tab.write(R"({"title":"More","widgets":[]})");
         tab.close();
         QCOMPARE(Plugin::UpdateBuiltIn(root), QStringList{"more-than-ctgp"});
-        QCOMPARE(Plugin::Installed(root).value(0).version, QStringLiteral("0.4.2"));
+        QCOMPARE(Plugin::Installed(root).value(0).version, QStringLiteral("0.5.0"));
         QVERIFY(!QImage(folder + "/icon.png").isNull()); // its logo comes along
         QFile now(folder + "/tabs/more.json");
         QVERIFY(now.open(QIODevice::ReadOnly));

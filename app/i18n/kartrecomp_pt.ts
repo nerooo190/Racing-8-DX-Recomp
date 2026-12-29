@@ -3379,8 +3379,8 @@ Esta falha vem de chaves mais antigas do que o firmware: usa um prod.keys da mes
         <translation>Automático (pista %1)</translation>
     </message>
     <message>
-        <source>No free place: all 8 Grand Prix cups are full.</source>
-        <translation>Sem lugar livre: as 8 taças de Grande Prémio estão cheias.</translation>
+        <source>No free place: all %1 Grand Prix cups are full.</source>
+        <translation>Sem lugar livre: as %1 taças de Grande Prémio estão cheias.</translation>
     </message>
     <message>
         <source>Raced in Custom GP %1, track %2.</source>
