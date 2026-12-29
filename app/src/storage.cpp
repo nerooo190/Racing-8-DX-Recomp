@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "storage.h"
 
+#include <utility>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>

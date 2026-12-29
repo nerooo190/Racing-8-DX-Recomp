@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mii_db.h"
 
+#include <utility>
+#include <array>
 #include <QFile>
 #include <QRandomGenerator>
 #include <QSaveFile>

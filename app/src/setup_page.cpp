@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "setup_page.h"
 
+#include <functional>
 #include <QCheckBox>
 #include <QDir>
 #include <QGuiApplication>

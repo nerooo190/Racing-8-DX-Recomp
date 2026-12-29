@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "bntx_edit.h"
 
+#include <array>
 #include <QList>
 #include <QMap>
 #include <QSet>

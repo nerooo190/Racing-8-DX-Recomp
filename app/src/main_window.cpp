@@ -16,6 +16,7 @@
 #include "cup_icon.h"
 #include "char_mod.h"
 #include "track_mod.h"
+#include <cstdlib>
 #include <QSaveFile>
 #include <cstdio>
 #include "setup_validate.h"

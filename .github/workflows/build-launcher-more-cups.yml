@@ -1,0 +1,53 @@
+# Builds kartrecomp.exe with up to 99 More-than-CTGP cups and uploads it as the artifact "kartrecomp-more-cups".
+# Same Qt (6.7.3, MSVC 2019) as the released launcher, so the exe replaces the one in an existing KartRecomp folder.
+name: Build launcher (more custom cups)
+on:
+  workflow_dispatch:
+  push:
+    branches: [more-cups-99, upstream-check]
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.7.3
+          arch: win64_msvc2019_64
+          cache: true
+      - name: zlib
+        run: vcpkg install zlib:x64-windows-static-md
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
+          cmake --build build --target kartrecomp test_more_cups test_plugin
+      - name: Tests
+        continue-on-error: true
+        run: |
+          $failed = 0
+          foreach ($t in "test_more_cups", "test_plugin") {
+            $p = Start-Process -FilePath "build/tests/$t.exe" -ArgumentList "-o","$t.txt,txt" -NoNewWindow -Wait -PassThru
+            Write-Host ("{0}: exit 0x{1:X8}" -f $t, $p.ExitCode)
+            Get-Content "$t.txt" -ErrorAction SilentlyContinue | Select-String -Pattern 'FAIL!|Loc:|Actual|Expected|Totals' | Write-Host
+            if ($p.ExitCode -ne 0) { $failed = 1 }
+          }
+          dumpbin /nologo /dependents build/app/kartrecomp.exe
+          dumpbin /nologo /dependents build/tests/test_more_cups.exe
+          exit $failed
+      - name: Stage
+        run: |
+          New-Item -ItemType Directory -Force stage | Out-Null
+          Copy-Item build/app/kartrecomp.exe stage/
+          # the Visual C++ runtime this exe was built against (app-local copy, for PCs with an older one installed)
+          $crt = Get-ChildItem "$env:VCToolsRedistDir\x64" -Directory -Filter "Microsoft.VC*.CRT" | Select-Object -First 1
+          New-Item -ItemType Directory -Force stage/vc-runtime | Out-Null
+          Copy-Item "$($crt.FullName)\*.dll" stage/vc-runtime/
+          Get-ChildItem -Recurse stage | ForEach-Object { Write-Host $_.FullName $_.Length }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kartrecomp-more-cups
+          path: stage
+          if-no-files-found: error

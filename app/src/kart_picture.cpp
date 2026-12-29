@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "kart_picture.h"
 
+#include <utility>
 #include <algorithm>
 #include <cmath>
 #include <map>

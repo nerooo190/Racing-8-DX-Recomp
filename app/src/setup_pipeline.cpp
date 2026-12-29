@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "setup_pipeline.h"
 
+#include <algorithm>
 #include <QStorageInfo>
 
 #include <QCoreApplication>

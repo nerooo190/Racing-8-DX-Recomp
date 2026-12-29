@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "plugin.h"
 
+#include <algorithm>
 #include <QDirIterator>
 
 #include <QCoreApplication>

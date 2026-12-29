@@ -5,6 +5,8 @@
 #include "layout_edit.h"
 #include "menu_merge.h"
 
+#include <cstring>
+#include <cstdlib>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
